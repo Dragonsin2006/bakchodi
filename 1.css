@@ -1,0 +1,45 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Panels */
+.overlay { position: relative; z-index: 1; }
+
+.panel {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.35); /* makes text readable */
+  transition: opacity 0.8s ease;
+}
+
+.panel h1, .panel h2 { font-size: 3rem; margin-bottom: 1rem; }
+.panel p { font-size: 1.2rem; max-width: 700px; }
+
+/* Add a very tall invisible section for scrolling through all frames */
+.spacer {
+  height: 300vh; /* 300% of viewport height, adjust based on frameCount */
+}
+
+.spacer {
+  height: calc(792vh - 900vh); /* 792 frames minus total visible panels */
+  /* Or just a big value like 2000vh to be safe */
+}
